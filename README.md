@@ -15,60 +15,6 @@
 - Paginated data hook (`usePaginatedData.js`)
 - Streamlined components
 
-## 🚀 Quick Start
-
-### Method 1: Using Scripts
-```bash
-# Make scripts executable (Linux/Mac)
-chmod +x start-app.sh
-
-# Start the application
-./start-app.sh
-
-# Access the app
-# Open http://localhost:5000 in your browser
-```
-
-### Method 2: Using npm scripts
-```bash
-# Install all dependencies
-npm run install:all
-
-# Build frontend and start single server
-npm start
-
-# Access: http://localhost:5000
-# Stop with Ctrl+C
-```
-
-### Method 3: Manual setup (Step by step)
-
-```bash
-# 1. Install backend dependencies
-cd backend
-npm install
-
-# 2. Setup environment
-cp .env.example .env
-# Edit .env file with your MongoDB Atlas connection string
-
-# 3. Seed the database (create test users)
-npm run seed
-
-# 4. Install frontend dependencies
-cd ../frontend
-npm install
-
-# 5. Build frontend
-npm run build
-
-# 6. Start backend server (serves frontend)
-cd ../backend
-npm start
-
-# Access: http://localhost:5000
-```
-
 ## 🔧 Prerequisites
 
 Before running the project, make sure you have:
@@ -88,18 +34,32 @@ Before running the project, make sure you have:
 ### Environment Variables
 Copy `backend/.env.example` to `backend/.env` and update:
 ```bash
-PORT=5000
+TESTENV=staging
 MONGODB_URI=mongodb_connection_string
 JWT_SECRET=your_super_secret_jwt_key_here
 JWT_EXPIRE=7d
+ROLE_VAULT_ENCRYPTION_KEY=role-vault-encryption-key
 MAX_FILE_SIZE=10485760
 ```
-
 ## 🚀 Running the Application
 
-After setting up the environment variables, you can start the application using any of the methods mentioned in the Quick Start section above.
+After setting up the environment variables, you can start the application using below commands
 
-**Access:** `http://localhost:5000`
+```bash
+# Make scripts executable (Linux/Mac)
+chmod +x start-app.sh
+
+# Start the application
+./start-app.sh
+
+# OR
+# Start the application by seeding data to database
+./start-app.sh --seed
+
+# Access the app
+# Open http://localhost:5000 (prod) in your browser
+# Open http://localhost:5001 (staging) in your browser
+```
 
 ## 👤 User Roles & Test Users
 
