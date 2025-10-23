@@ -28,8 +28,8 @@ if [[ "$MODE" == "dev" ]]; then
     export PORT=3000
     echo "🔧 Setting PORT to 3000 for development mode"
 else
-    echo "🔍 TESTENV is set to: ${TESTENV:-prod}"
-    if [[ "${TESTENV:-prod}" == "staging" ]]; then
+    echo "🔍 TESTENV is set to: ${TESTENV:-staging}"
+    if [[ "${TESTENV:-staging}" == "staging" ]]; then
         export PORT=5001
         echo "🔧 Setting PORT to 5001 for staging environment"
     else
